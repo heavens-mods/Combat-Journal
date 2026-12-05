@@ -1,0 +1,3 @@
+type=sprite
+texture=textures/icons.png
+rect=[128, 0, 64, 64]

@@ -1,0 +1,10 @@
+schema = 1
+id = "combat.journal"
+name = "Combat Journal"
+version = "1.0.0"
+authors = ["kpyr"]
+entrypoint = "scripts/main.lua"
+
+[[dependencies]]
+id = "core"
+version = ">=2.0 <3.0"
