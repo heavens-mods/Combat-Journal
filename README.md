@@ -23,7 +23,9 @@ The **gold trophy** in the dojo side menu opens **All-time stats**. Eclipse show
 
 Eclipse writes the journal and its individual fight reports to the current campaign’s `.esav` file. Upgrading from a development build preserves the lifetime totals and readable reports. Older individual reports roll out when the archive fills. All-time totals keep accumulating.
 
-Training Room, base dojo sparring, tutorials and Versus are outside this version. The interface uses English text.
+Training Room, base dojo sparring, tutorials and Versus are outside this version.
+
+The interface follows the game language. Combat Journal supports Simplified Chinese, English, French, German, Italian, Japanese, Korean, Portuguese, Romanian, Russian, Spanish and Turkish.
 
 ## Screenshots
 
