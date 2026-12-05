@@ -24,3 +24,21 @@ The **gold trophy** in the dojo side menu opens **All-time stats**. Eclipse show
 Eclipse writes the journal and its individual fight reports to the current campaign’s `.esav` file. Upgrading from a development build preserves the lifetime totals and readable reports. Older individual reports roll out when the archive fills. All-time totals keep accumulating.
 
 Training Room, base dojo sparring, tutorials and Versus are outside this version. The interface uses English text.
+
+## Screenshots
+
+### Dojo shortcut
+
+![The gold trophy button that opens Combat Journal in the dojo](https://raw.githubusercontent.com/heavens-mods/Combat-Journal/3cafe8b22aa9ed8cd9f1f0111613b7cceed08946/docs/screenshots/dojo-shortcut.png)
+
+### All-time stats
+
+![Lifetime win rate, combat records, and round averages](https://raw.githubusercontent.com/heavens-mods/Combat-Journal/3cafe8b22aa9ed8cd9f1f0111613b7cceed08946/docs/screenshots/all-time-stats.png)
+
+### Fight history
+
+![Damage dealt and taken per round across ten saved fights](https://raw.githubusercontent.com/heavens-mods/Combat-Journal/3cafe8b22aa9ed8cd9f1f0111613b7cceed08946/docs/screenshots/fight-history.png)
+
+### Last fight
+
+![A campaign fight report showing melee accuracy, first hit, and damage](https://raw.githubusercontent.com/heavens-mods/Combat-Journal/3cafe8b22aa9ed8cd9f1f0111613b7cceed08946/docs/screenshots/last-fight.png)
