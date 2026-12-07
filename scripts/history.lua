@@ -89,11 +89,15 @@ local function read_archive(entries, prefix, limit)
     end
 end
 
-function history.read(include_underworld)
+function history.read(scope)
     local entries = {}
-    read_archive(entries, "history_", pages)
-    if include_underworld then
+    if scope == nil or scope == "campaign" or scope == "all" then
+        read_archive(entries, "history_", pages)
+    end
+    if scope == "all" or scope == "raid" then
         read_archive(entries, "raid_history_", raid_pages)
+    end
+    if scope == "all" then
         table.sort(entries, function(a, b) return a.number < b.number end)
     end
     return entries

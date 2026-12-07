@@ -18,6 +18,7 @@ for _, key in ipairs({
     "near_misses", "history", "history_range", "hit_rate", "history_scope",
     "older", "newer", "chart_average", "win_rate", "fight_number", "recent_hit_rate",
     "accuracy", "accuracy_rate", "recent_accuracy", "best_style",
+    "filter.all", "filter.campaign", "filter.online", "online_unavailable",
     "mode.story", "mode.tournament", "mode.survival", "mode.challenge", "mode.boss",
     "mode.final", "mode.ascension", "mode.replayable", "mode.periodic", "mode.raid",
 }) do
@@ -69,12 +70,12 @@ local function metric(icon, title, value, metric_width)
     }
 end
 
-local function header(summary, all_time)
+local function header(summary, all_time, totals)
     local eyebrow, title, context, tint = wording("title"), wording("last_fight"), "", ink
     if all_time then
         title = wording("all_time")
-        if all_time.fights > 0 then
-            context = wording("fights", all_time.fights) .. "  ·  " .. wording("rounds", all_time.rounds)
+        if totals and totals.fights > 0 then
+            context = wording("fights", totals.fights) .. "  ·  " .. wording("rounds", totals.rounds)
         end
     elseif summary then
         eyebrow = summary.number and wording("fight_number", summary.number) or wording("last_fight")
@@ -140,7 +141,7 @@ local function close_button()
     }
 end
 
-local function open_card(id, content)
+local function open_card(id, content, animate)
     content[#content + 1] = close_button()
     local height = 4 * (#content - 1)
     for _, node in ipairs(content) do height = height + node.height end
@@ -154,7 +155,7 @@ local function open_card(id, content)
             } },
         },
     }
-    if sf2.ui.tween then
+    if animate ~= false and sf2.ui.tween then
         -- shortcut: expand the whole frame until the game exposes separate scroll rollers.
         sf2.ui.update(view, "parchment", { scale = 0.42 })
         sf2.ui.update(view, "report", { alpha = 0 })
@@ -354,14 +355,37 @@ local function open_history(entries, tallest_combo, accuracy)
     refresh(view, false)
 end
 
-function card.open_all_time(totals, include_underworld)
-    local content = { header(nil, totals) }
-    if totals.fights == 0 then
+local function scope_tabs(scope, switch_scope)
+    local tabs = { kind = "row", width = width, height = 43, gap = 8, children = {} }
+    local tab_width = (width - 3 * tabs.gap) / 4
+    for _, key in ipairs({ "all", "raid", "campaign", "online" }) do
+        local title = wording(key == "raid" and "mode.raid" or "filter." .. key)
+        local tab = button("scope_" .. key, title, tab_width, function(view)
+            if key ~= scope then switch_scope(view, key) end
+        end)
+        tab.style = { font_size = 15 }
+        local children = { tab }
+        if key == scope then
+            children[2] = { kind = "stack", width = tab_width, height = 2,
+                style = { background_color = brass } }
+        end
+        tabs.children[#tabs.children + 1] = {
+            kind = "column", width = tab_width, height = 43, gap = 3, children = children,
+        }
+    end
+    return tabs
+end
+
+function card.open_all_time(totals, scope, switch_scope, animate)
+    local content = { header(nil, true, totals), scope_tabs(scope, switch_scope) }
+    if scope == "online" then
+        content[#content + 1] = label(wording("online_unavailable"), width, 64, 17, ink, "center")
+    elseif totals.fights == 0 then
         content[#content + 1] = label(wording("all_time_empty"), width, 64, 17, ink, "center")
     else
-        local entries = history.read(include_underworld)
+        local entries = history.read(scope)
         local latest = entries[#entries]
-        local accuracy = latest and latest.attempts ~= nil
+        local accuracy = not totals.includes_underworld and latest and latest.attempts ~= nil
         local win_rate = string.format("%d%% · %d/%d",
             math.floor(100 * totals.wins / totals.fights + 0.5), totals.wins, totals.fights)
         content[#content + 1] = metric_row(metric("trophy", wording("win_rate"), win_rate),
@@ -393,7 +417,7 @@ function card.open_all_time(totals, include_underworld)
             }
         end
     end
-    return open_card("journal_all_time", content)
+    return open_card("journal_all_time", content, animate)
 end
 
 return card

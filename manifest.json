@@ -1,7 +1,7 @@
 {
   "name": "Combat_Journal",
-  "version_number": "1.0.0",
+  "version_number": "1.0.1+dev.1",
   "website_url": "https://github.com/heavens-mods/Combat-Journal",
-  "description": "Open Fight stats after campaign fights. Browse campaign and offline Underworld reports and charts from the dojo.",
+  "description": "Open Fight stats after campaign fights. Filter all-time totals, fight history and charts by Campaign or Underworld in the dojo.",
   "dependencies": []
 }

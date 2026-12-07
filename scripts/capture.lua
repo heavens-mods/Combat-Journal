@@ -258,15 +258,17 @@ capture.behavior = {
     end,
 }
 
-function capture.all_time(include_underworld)
+function capture.all_time(scope)
+    if scope == "online" then return nil end
+    local raid_totals = (scope == "all" or scope == "raid") and read_raid_totals()
     local totals = {}
-    for _, key in ipairs(total_keys) do totals[key] = sf2.state.get("total_" .. key) or 0 end
-    if include_underworld then
-        local raid_totals = read_raid_totals()
-        local best_combo = math.max(totals.best_combo, raid_totals.total_best_combo)
-        for _, key in ipairs(total_keys) do totals[key] = totals[key] + raid_totals["total_" .. key] end
-        totals.best_combo = best_combo
+    for _, key in ipairs(total_keys) do
+        local field = "total_" .. key
+        local campaign = scope == "raid" and 0 or sf2.state.get(field) or 0
+        local raid = raid_totals and raid_totals[field] or 0
+        totals[key] = key == "best_combo" and math.max(campaign, raid) or campaign + raid
     end
+    totals.includes_underworld = raid_totals and raid_totals.total_fights > 0
     return totals
 end
 

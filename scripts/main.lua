@@ -3,12 +3,6 @@ local capture = require("capture")
 local card = require("card")
 
 local stats_label = sf2.text.get("journal.fight_stats")
-local underworld = sf2.settings.toggle {
-    id = "include_underworld",
-    label = sf2.text.get("journal.include_underworld"),
-    description = sf2.text.get("journal.include_underworld_description"),
-    default = false,
-}
 local view, result_button, remove_old_map_buttons
 
 local function close_result_button()
@@ -79,11 +73,17 @@ local all_time_button = sf2.ui.dojo_button {
     id = "all_time",
     image = sf2.assets.sprite("sprites/journal_button"),
 }
+local function open_all_time(scope, animate)
+    view = card.open_all_time(capture.all_time(scope), scope, function(current, selected)
+        sf2.ui.close(current)
+        open_all_time(selected, false)
+    end, animate)
+end
+
 sf2.story.on("dojo_button", function(event)
     if event.button ~= all_time_button then return end
     if view and sf2.ui.is_open(view) then return end
-    local include_underworld = sf2.settings.get(underworld)
-    view = card.open_all_time(capture.all_time(include_underworld), include_underworld)
+    open_all_time("all")
 end)
 
 sf2.story.on("scene_enter", function(event)
