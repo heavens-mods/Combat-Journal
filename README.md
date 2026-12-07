@@ -13,7 +13,6 @@ In the campaign, select **Fight stats** below the results controls. The button s
 The **gold trophy** in the dojo side menu opens **All-time stats**. Eclipse shows extra dojo buttons after the story tutorial.
 
 - **All** combines Campaign and Underworld. Choose **Underworld** or **Campaign** to see just that mode’s totals, reports and charts. Both modes are recorded regardless of the selected tab.
-- **Online** shows an availability message. Eclipse 1.2.1 does not provide online match results or replay access to mod Lua.
 - **Clean hits / contacts** counts your non-blocked contacts out of all registered contacts, including blocks. Whiffs do not register a contact.
 - With **No Idle Guard 1.0.2 or later** set to **Melee blocks: Off**, new campaign reports show **Melee landed / attempted**. A move counts once when its attack window opens. A landed move counts once even if it hits repeatedly. Misses count as attempts. Ranged and magic projectile launches are outside this metric. The combined view uses clean hits per contact when it includes Underworld fights, so both modes use the same metric. Old reports keep their original numbers.
 - **First clean hit** shows which side broke through first and when.

@@ -18,7 +18,7 @@ for _, key in ipairs({
     "near_misses", "history", "history_range", "hit_rate", "history_scope",
     "older", "newer", "chart_average", "win_rate", "fight_number", "recent_hit_rate",
     "accuracy", "accuracy_rate", "recent_accuracy", "best_style",
-    "filter.all", "filter.campaign", "filter.online", "online_unavailable",
+    "filter.all", "filter.campaign",
     "mode.story", "mode.tournament", "mode.survival", "mode.challenge", "mode.boss",
     "mode.final", "mode.ascension", "mode.replayable", "mode.periodic", "mode.raid",
 }) do
@@ -74,7 +74,7 @@ local function header(summary, all_time, totals)
     local eyebrow, title, context, tint = wording("title"), wording("last_fight"), "", ink
     if all_time then
         title = wording("all_time")
-        if totals and totals.fights > 0 then
+        if totals.fights > 0 then
             context = wording("fights", totals.fights) .. "  ·  " .. wording("rounds", totals.rounds)
         end
     elseif summary then
@@ -356,9 +356,10 @@ local function open_history(entries, tallest_combo, accuracy)
 end
 
 local function scope_tabs(scope, switch_scope)
+    local scopes = { "all", "raid", "campaign" }
     local tabs = { kind = "row", width = width, height = 43, gap = 8, children = {} }
-    local tab_width = (width - 3 * tabs.gap) / 4
-    for _, key in ipairs({ "all", "raid", "campaign", "online" }) do
+    local tab_width = (width - (#scopes - 1) * tabs.gap) / #scopes
+    for _, key in ipairs(scopes) do
         local title = wording(key == "raid" and "mode.raid" or "filter." .. key)
         local tab = button("scope_" .. key, title, tab_width, function(view)
             if key ~= scope then switch_scope(view, key) end
@@ -378,9 +379,7 @@ end
 
 function card.open_all_time(totals, scope, switch_scope, animate)
     local content = { header(nil, true, totals), scope_tabs(scope, switch_scope) }
-    if scope == "online" then
-        content[#content + 1] = label(wording("online_unavailable"), width, 64, 17, ink, "center")
-    elseif totals.fights == 0 then
+    if totals.fights == 0 then
         content[#content + 1] = label(wording("all_time_empty"), width, 64, 17, ink, "center")
     else
         local entries = history.read(scope)

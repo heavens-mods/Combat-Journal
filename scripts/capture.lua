@@ -259,7 +259,6 @@ capture.behavior = {
 }
 
 function capture.all_time(scope)
-    if scope == "online" then return nil end
     local raid_totals = (scope == "all" or scope == "raid") and read_raid_totals()
     local totals = {}
     for _, key in ipairs(total_keys) do
