@@ -8,7 +8,7 @@ Install the ZIP through **Mods → Install ZIP** and choose **Apply & Restart**.
 
 ## Fight reports and history
 
-In the campaign, select **Fight stats** below the results controls. The button slides up after four seconds. If you skip the tally animation, **OK** can appear first.
+In the campaign, **Fight stats** is available below the results controls as soon as the results appear.
 
 The **gold trophy** in the dojo side menu opens **All-time stats**. Eclipse shows extra dojo buttons after the story tutorial.
 

@@ -45,12 +45,6 @@ capture.behavior.on_fight_end = function(...)
             on_click = function() open_last_fight(summary) end,
         },
     }
-    if sf2.ui.tween then
-        -- shortcut: approximate the tally's finish until Eclipse exposes its completion event.
-        sf2.ui.update(result_button, "fight_stats", { y = 64, alpha = 0 })
-        sf2.ui.tween(result_button, "fight_stats", { y = 0, alpha = 1 }, 0.15,
-            { delay = 4, ease = "out" })
-    end
 end
 
 sf2.battles.register {
