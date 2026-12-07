@@ -4,7 +4,7 @@ Track your fights in Project Eclipse. Open a report after a campaign fight, then
 
 ## Install
 
-Install the ZIP through **Mods → Install ZIP** and choose **Apply & Restart**. This development build targets Project Eclipse **1.2.1**.
+Install the ZIP through **Mods → Install ZIP** and choose **Apply & Restart**. Combat Journal **1.0.1** targets Project Eclipse **1.2.1**.
 
 ## Fight reports and history
 
@@ -21,7 +21,7 @@ The **gold trophy** in the dojo side menu opens **All-time stats**. Eclipse show
 
 ## Saves and compatibility
 
-Eclipse writes the journal and its individual fight reports to the current campaign’s `.esav` file. Upgrading from a development build preserves the lifetime totals and readable reports. Older individual reports roll out when the archive fills. All-time totals keep accumulating.
+Eclipse writes the journal and its individual fight reports to the current campaign’s `.esav` file. Upgrading preserves the lifetime totals and saved reports. Older individual reports roll out when the archive fills. All-time totals keep accumulating.
 
 Training Room, base dojo sparring, tutorials and Versus do not generate reports in this build.
 
@@ -35,7 +35,7 @@ The interface follows the game language. Combat Journal supports Simplified Chin
 
 ### All-time stats
 
-![Lifetime win rate, combat records, and round averages](https://raw.githubusercontent.com/heavens-mods/Combat-Journal/3cafe8b22aa9ed8cd9f1f0111613b7cceed08946/docs/screenshots/all-time-stats.png)
+![All-time stats with All, Underworld, and Campaign filters](https://raw.githubusercontent.com/heavens-mods/Combat-Journal/f503e2d213aa870923b30bc5b0a33d0731037a09/docs/screenshots/all-time-stats.png)
 
 ### Fight history
 
